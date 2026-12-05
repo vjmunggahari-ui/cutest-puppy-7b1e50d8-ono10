@@ -1,7 +1,10 @@
-// Draw the Cutest Puppy — make.fun program/v1 entry.
+// Draw the Cutest Puppy — make.fun program/v1 entry (v2: the mischievous puppy).
 // Draws ONE cute puppy (1024x1024 PNG) entirely with code: a golden puppy
-// sitting on a soft pink blanket, head tilted, big glossy eyes, floppy ears,
-// one front paw raised in a little wave. No dependencies, no network.
+// LEANING into a big close-up wave, one ear flipped up, a lopsided grin,
+// and a stolen striped sock dangling from the waving paw — the tiny story
+// of a pup caught mid-mischief. Huge glossy eyes, rose-pink collar with a
+// gold heart tag, warm sunlit room with a window edge and a soft toy ball
+// out of focus behind. No dependencies, no network.
 // Writes to process.env.MAKEFUN_OUTPUT_DIR when set, else ./output.
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -114,6 +117,9 @@ const TONGUE = [242, 160, 168] as const;
 const COLLAR = [217, 106, 122] as const;
 const BLANKET = [243, 183, 200] as const;
 const BLANKET_STRIPE = [253, 235, 215] as const;
+const SOCK = [250, 236, 214] as const; // stolen sock, cream
+const SOCK_STRIPE = [226, 120, 138] as const; // sock stripes, rose-pink
+const SOCK_HEEL = [190, 140, 110] as const; // sock heel / toe
 
 // ---------- background: warm sunlit gradient + glow + floor ----------
 for (let y = 0; y < H; y++) {
@@ -124,10 +130,21 @@ for (let y = 0; y < H; y++) {
   for (let x = 0; x < W; x++) px(x, y, r, g, b, 1);
 }
 glow(512, 420, 430, 400, 255, 248, 234, 0.55);
+
+// ---------- DEPTH LAYER (soft, out of focus, behind the puppy) ----------
+// Sunlit window edge, top right: a wash of daylight + a faint frame.
+glow(920, 130, 300, 230, 255, 252, 240, 0.55);
+ellipse(812, 150, 10, 230, 0, 250, 226, 192, 0.4);
+ellipse(912, 296, 220, 9, 0, 250, 226, 192, 0.32);
+// A toy ball, soft and out of focus, bottom-left corner.
+ellipse(128, 928, 66, 66, 0, 226, 148, 138, 0.5);
+ellipse(128, 928, 66, 22, -18, 250, 222, 200, 0.35);
+ellipse(128, 928, 40, 40, 0, 240, 178, 168, 0.35);
+
 // soft floor
 ellipse(512, 1420, 950, 430, 0, 239, 210, 166, 1);
 // shadow under the puppy
-ellipse(512, 968, 320, 46, 0, 120, 70, 30, 0.16);
+ellipse(500, 968, 320, 46, 0, 120, 70, 30, 0.16);
 
 // ---------- blanket ----------
 ellipse(512, 908, 312, 88, 0, BLANKET[0], BLANKET[1], BLANKET[2], 1);
@@ -139,83 +156,120 @@ ellipse(272, 838, 56, 52, -20, GOLD[0], GOLD[1], GOLD[2], 1);
 ellipse(238, 796, 46, 44, -25, GOLD[0], GOLD[1], GOLD[2], 1);
 ellipse(212, 752, 38, 36, -25, CREAM[0], CREAM[1], CREAM[2], 1);
 
-// ---------- body (sitting) + belly + haunches ----------
-ellipse(512, 800, 255, 195, 0, GOLD[0], GOLD[1], GOLD[2], 1);
-ellipse(512, 838, 150, 122, 0, CREAM[0], CREAM[1], CREAM[2], 1);
-ellipse(335, 898, 95, 72, 0, GOLD[0], GOLD[1], GOLD[2], 1);
-ellipse(689, 898, 95, 72, 0, GOLD[0], GOLD[1], GOLD[2], 1);
+// ---------- body (sitting, LEANING into the wave, angled -8 deg) ----------
+ellipse(528, 806, 252, 192, -8, GOLD[0], GOLD[1], GOLD[2], 1);
+ellipse(524, 842, 148, 120, -8, CREAM[0], CREAM[1], CREAM[2], 1);
+ellipse(340, 900, 92, 70, -8, GOLD[0], GOLD[1], GOLD[2], 1);
+ellipse(700, 896, 92, 70, -8, GOLD[0], GOLD[1], GOLD[2], 1);
 
-// ---------- collar + tag (under the chin) ----------
-arc(512, 470, 235, 35, 145, 36, COLLAR[0], COLLAR[1], COLLAR[2], 1);
-ellipse(512, 706, 24, 24, 0, 242, 193, 78, 1);
-ellipse(505, 701, 8, 8, 0, 232, 93, 117, 1);
-ellipse(519, 701, 8, 8, 0, 232, 93, 117, 1);
-ellipse(512, 709, 10, 8, 0, 232, 93, 117, 1);
+// ---------- collar + tag (under the chin): a short band hugging the neck ----------
+arc(505, 470, 225, 55, 125, 34, COLLAR[0], COLLAR[1], COLLAR[2], 1);
+ellipse(508, 704, 24, 24, 0, 242, 193, 78, 1);
+ellipse(501, 699, 8, 8, 0, 232, 93, 117, 1);
+ellipse(515, 699, 8, 8, 0, 232, 93, 117, 1);
+ellipse(508, 707, 10, 8, 0, 232, 93, 117, 1);
 
-// ---------- floppy ears (behind the head) ----------
-ellipse(280, 510, 100, 190, -30, EAR[0], EAR[1], EAR[2], 1);
-ellipse(292, 512, 58, 128, -30, EAR_IN[0], EAR_IN[1], EAR_IN[2], 1);
-ellipse(744, 502, 100, 190, 30, EAR[0], EAR[1], EAR[2], 1);
-ellipse(732, 504, 58, 128, 30, EAR_IN[0], EAR_IN[1], EAR_IN[2], 1);
-// darker ear tips
-ellipse(252, 640, 46, 60, -30, 143, 90, 40, 0.55);
-ellipse(772, 632, 46, 60, 30, 143, 90, 40, 0.55);
+// ---------- ears: left floppy, RIGHT FLIPPED UP (mischief) ----------
+// left ear, floppy, slightly lifted with the lean
+ellipse(278, 512, 100, 190, -28, EAR[0], EAR[1], EAR[2], 1);
+ellipse(290, 514, 58, 128, -28, EAR_IN[0], EAR_IN[1], EAR_IN[2], 1);
+ellipse(262, 612, 38, 46, -28, 143, 90, 40, 0.45);
+// right ear FLIPPED up and out: inner ear faces the viewer, tip curls over
+ellipse(768, 296, 74, 138, 52, EAR[0], EAR[1], EAR[2], 1);
+ellipse(772, 292, 50, 104, 52, EAR_IN[0], EAR_IN[1], EAR_IN[2], 1);
+ellipse(812, 196, 40, 52, 52, EAR_IN[0], EAR_IN[1], EAR_IN[2], 1);
+ellipse(822, 182, 22, 18, 52, EAR[0], EAR[1], EAR[2], 0.75);
+// fold crease where the ear flips
+ellipse(724, 356, 34, 14, 52, 143, 90, 40, 0.5);
 
-// ---------- head (tilted -6 deg) + forehead highlight + tuft ----------
-ellipse(512, 430, 252, 232, -6, HEAD[0], HEAD[1], HEAD[2], 1);
-ellipse(478, 332, 120, 68, -6, 248, 217, 168, 0.7);
-ellipse(470, 206, 18, 30, -20, GOLD[0], GOLD[1], GOLD[2], 1);
-ellipse(512, 196, 18, 34, 0, GOLD[0], GOLD[1], GOLD[2], 1);
-ellipse(554, 206, 18, 30, 20, GOLD[0], GOLD[1], GOLD[2], 1);
+// ---------- head (tilted -12 deg, leaning toward the wave) ----------
+ellipse(502, 424, 252, 232, -12, HEAD[0], HEAD[1], HEAD[2], 1);
+ellipse(468, 326, 120, 68, -12, 248, 217, 168, 0.7);
+ellipse(460, 200, 18, 30, -20, GOLD[0], GOLD[1], GOLD[2], 1);
+ellipse(502, 190, 18, 34, 0, GOLD[0], GOLD[1], GOLD[2], 1);
+ellipse(544, 200, 18, 30, 20, GOLD[0], GOLD[1], GOLD[2], 1);
 // soft shading under the chin
-ellipse(512, 604, 160, 58, -6, 223, 160, 92, 0.35);
+ellipse(502, 598, 160, 58, -12, 223, 160, 92, 0.35);
 
-// ---------- eyes: big, round, glossy (left slightly lower = head tilt) ----------
+// ---------- eyes: big, round, glossy (right eye a touch higher = the lean) ----------
 function eye(cx: number, cy: number): void {
   ellipse(cx, cy, 57, 57, 0, DARK[0], DARK[1], DARK[2], 1);
   ellipse(cx, cy, 40, 40, 0, 30, 18, 8, 1);
   ellipse(cx - 19, cy - 21, 18, 18, 0, 255, 255, 255, 0.98);
   ellipse(cx + 17, cy + 15, 8, 8, 0, 255, 255, 255, 0.9);
 }
-eye(438, 412);
-eye(590, 388);
+eye(428, 408);
+eye(582, 382);
 
 // ---------- blush ----------
-ellipse(372, 522, 42, 26, -6, BLUSH[0], BLUSH[1], BLUSH[2], 0.45);
-ellipse(652, 508, 42, 26, -6, BLUSH[0], BLUSH[1], BLUSH[2], 0.45);
+ellipse(362, 518, 42, 26, -12, BLUSH[0], BLUSH[1], BLUSH[2], 0.45);
+ellipse(644, 502, 42, 26, -12, BLUSH[0], BLUSH[1], BLUSH[2], 0.45);
 
-// ---------- muzzle, tongue, nose, mouth ----------
-ellipse(512, 528, 135, 92, -6, CREAM[0], CREAM[1], CREAM[2], 1);
-// tongue peeking out
-ellipse(514, 578, 27, 36, -6, TONGUE[0], TONGUE[1], TONGUE[2], 1);
-ellipse(514, 578, 2.5, 26, -6, 217, 106, 122, 0.8);
+// ---------- muzzle, LOPSIDED GRIN, tongue out to one side, nose ----------
+// muzzle, shifted with the lean
+ellipse(504, 524, 135, 92, -12, CREAM[0], CREAM[1], CREAM[2], 1);
+// tongue sticking out to the puppy's left (viewer right) — the grin side
+ellipse(544, 580, 26, 36, -28, TONGUE[0], TONGUE[1], TONGUE[2], 1);
+ellipse(540, 576, 2.5, 26, -28, 217, 106, 122, 0.8);
 // nose
-ellipse(514, 486, 44, 30, -6, DARK[0], DARK[1], DARK[2], 1);
-ellipse(500, 476, 12, 7, -6, 255, 255, 255, 0.85);
+ellipse(506, 482, 44, 30, -12, DARK[0], DARK[1], DARK[2], 1);
+ellipse(492, 472, 12, 7, -12, 255, 255, 255, 0.85);
 // bridge line nose -> mouth
-ellipse(514, 512, 3, 14, -6, DARK[0], DARK[1], DARK[2], 0.7);
-// little "w" mouth
-arc(492, 540, 26, 15, 165, 5, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 1);
-arc(536, 540, 26, 15, 165, 5, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 1);
+ellipse(506, 508, 3, 14, -12, DARK[0], DARK[1], DARK[2], 0.7);
+// lopsided "w" mouth: left side low and wide, right side kicked UP (a smirk)
+arc(484, 538, 26, 15, 165, 5, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 1);
+arc(528, 532, 20, 15, 150, 5, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 1);
+// little upward flick at the grin end
+arc(552, 528, 13, 285, 360, 4, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 1);
 
-// ---------- paws: left resting, right raised waving ----------
-// left front paw resting on the blanket (gold rim so it reads as a paw)
-ellipse(428, 882, 78, 62, 0, 216, 154, 85, 1);
-ellipse(428, 882, 72, 56, 0, CREAM[0], CREAM[1], CREAM[2], 1);
-arc(408, 896, 20, 200, 340, 4, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 0.55);
-arc(448, 896, 20, 200, 340, 4, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 0.55);
-// right front paw raised in a wave, clear of the body silhouette, pads showing
-ellipse(770, 715, 66, 54, 35, 216, 154, 85, 1);
-ellipse(770, 715, 60, 48, 35, CREAM[0], CREAM[1], CREAM[2], 1);
-ellipse(752, 692, 11, 11, 0, TONGUE[0], TONGUE[1], TONGUE[2], 1);
-ellipse(774, 684, 11, 11, 0, TONGUE[0], TONGUE[1], TONGUE[2], 1);
-ellipse(796, 696, 11, 11, 0, TONGUE[0], TONGUE[1], TONGUE[2], 1);
-ellipse(774, 712, 16, 13, 35, TONGUE[0], TONGUE[1], TONGUE[2], 1);
+// ---------- paws ----------
+// left front paw resting on the blanket
+ellipse(420, 884, 78, 62, 0, 216, 154, 85, 1);
+ellipse(420, 884, 72, 56, 0, CREAM[0], CREAM[1], CREAM[2], 1);
+arc(400, 898, 20, 200, 340, 4, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 0.55);
+arc(440, 898, 20, 200, 340, 4, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 0.55);
+
+// ---------- THE WAVE: right paw CLOSE to the viewer, BIG, pads prominent ----------
+// soft drop shadow under the close paw (it floats toward the viewer)
+ellipse(812, 875, 115, 22, 0, 120, 70, 30, 0.12);
+// the paw itself: large, overlapping the body edge, coming at the viewer
+ellipse(800, 762, 108, 88, 28, 216, 154, 85, 1);
+ellipse(800, 762, 100, 80, 28, CREAM[0], CREAM[1], CREAM[2], 1);
+// big pink pads: three toe beans on top, one big central pad below
+ellipse(758, 716, 19, 19, 0, TONGUE[0], TONGUE[1], TONGUE[2], 1);
+ellipse(792, 700, 19, 19, 0, TONGUE[0], TONGUE[1], TONGUE[2], 1);
+ellipse(826, 716, 19, 19, 0, TONGUE[0], TONGUE[1], TONGUE[2], 1);
+ellipse(792, 752, 30, 24, 28, TONGUE[0], TONGUE[1], TONGUE[2], 1);
+// toe separations
+arc(776, 730, 14, 200, 340, 3, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 0.5);
+arc(810, 730, 14, 200, 340, 3, NOSE_LINE[0], NOSE_LINE[1], NOSE_LINE[2], 0.5);
+
+// ---------- THE STOLEN SOCK: draped over the waving paw, caught mid-theft ----------
+// A real sock shape: ribbed cuff at the top, a straight leg, and a foot
+// with the toe pointing down-left — not a round candy. A soft tan outline
+// sits behind the sock so it separates from the cream paw.
+// outline behind the cuff + leg
+ellipse(878, 690, 46, 26, 10, 214, 178, 140, 0.9);
+ellipse(884, 758, 36, 60, 8, 214, 178, 140, 0.9);
+// sock cuff (ribbed, slightly wider than the leg)
+ellipse(878, 690, 42, 22, 10, SOCK[0], SOCK[1], SOCK[2], 1);
+ellipse(878, 682, 42, 9, 10, SOCK_STRIPE[0], SOCK_STRIPE[1], SOCK_STRIPE[2], 1);
+ellipse(878, 700, 42, 7, 10, SOCK_STRIPE[0], SOCK_STRIPE[1], SOCK_STRIPE[2], 1);
+// sock leg, hanging straight down the paw's outer edge
+ellipse(884, 758, 32, 56, 8, SOCK[0], SOCK[1], SOCK[2], 1);
+// stripes across the leg
+ellipse(882, 738, 32, 8, 8, SOCK_STRIPE[0], SOCK_STRIPE[1], SOCK_STRIPE[2], 1);
+ellipse(884, 768, 32, 8, 8, SOCK_STRIPE[0], SOCK_STRIPE[1], SOCK_STRIPE[2], 1);
+// sock foot: the toe points down-left (an L, not a ball)
+ellipse(862, 820, 34, 20, -28, SOCK_HEEL[0], SOCK_HEEL[1], SOCK_HEEL[2], 1);
+// a soft crease where the sock bends over the paw
+ellipse(880, 718, 28, 7, 8, 210, 180, 150, 0.5);
+
 // two tiny sparkles by the waving paw
-ellipse(858, 640, 14, 3.5, 0, 255, 255, 255, 0.85);
-ellipse(858, 640, 3.5, 14, 0, 255, 255, 255, 0.85);
-ellipse(890, 700, 10, 2.5, 0, 255, 255, 255, 0.8);
-ellipse(890, 700, 2.5, 10, 0, 255, 255, 255, 0.8);
+ellipse(916, 612, 14, 3.5, 0, 255, 255, 255, 0.85);
+ellipse(916, 612, 3.5, 14, 0, 255, 255, 255, 0.85);
+ellipse(700, 640, 10, 2.5, 0, 255, 255, 255, 0.8);
+ellipse(700, 640, 2.5, 10, 0, 255, 255, 255, 0.8);
 
 // ---------- PNG encode (RGBA, 8-bit, Up filter, zlib level 9) ----------
 const CRC_TABLE: number[] = [];
